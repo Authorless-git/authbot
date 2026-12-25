@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuthBot – Metin2 PixelBot</title>
+<meta name="description" content="Az AuthBot egy PixelBot Metin2-höz: a képernyőn megkeresi a metinköveket, rájuk kattint, és számolja, mennyit ütöttél le. VENOR2 és Mt2Classic.">
+<meta property="og:title" content="AuthBot – Metin2 PixelBot">
+<meta property="og:description" content="Megkeresi a köveket, rájuk kattint, és számolja őket. VENOR2 és Mt2Classic.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0e19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0e19'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' fill='none' stroke='%2375f04a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e0aa58'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ej:#0a0e19;--panel:#121b2f;--vonal:#5a3422;--arany:#e6b265;--feher:#eef1f7;--halvany:#a9b5ca;--zold:#75f04a;--ho:#e6ecf5;--tinta:#141a28;
+--cim:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;--sz:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ej);color:var(--feher);font:17px/1.6 var(--sz);overflow-x:clip}
+h1,h2,h3{font-family:var(--cim);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:62ch}img,video{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid var(--zold);outline-offset:3px}
+.sav{padding:clamp(56px,8vw,112px) max(5vw,18px)}.be{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--ej);border-bottom:1px solid var(--vonal)}
+header .be{display:flex;align-items:center;gap:26px;padding:0 max(5vw,18px);height:60px;max-width:1300px}
+.nev{font:600 23px var(--cim);color:var(--arany);text-decoration:none;margin-right:auto;line-height:44px}
+nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--halvany);line-height:44px}nav a:hover{color:var(--feher)}
+.gomb{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;font:600 18px var(--cim);border:1px solid var(--arany);background:transparent;color:var(--feher);text-decoration:none;cursor:pointer}
+.gomb:hover{background:#e6b26522}.fo{background:linear-gradient(#2f9c50,#1c6a35);border-color:#d99a55}.fo:hover{background:linear-gradient(#37b05c,#227a3e)}
+.kicsi{min-height:42px;padding:6px 16px;font-size:16px}
+/* elso kepernyo */
+.nyito{position:relative;overflow:hidden;padding:0 max(5vw,18px);background:var(--ej)}
+.nyito>img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%);mask-image:linear-gradient(90deg,#0000,#000 38%)}
+.nyito .be{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(780px,calc(100svh - 60px));padding:48px 0}
+.nyito p{font-size:20px;color:#d5dcea;margin:22px 0 32px;max-width:36ch}
+.nyito .prog{justify-self:end;width:min(100%,440px);filter:drop-shadow(0 22px 28px #000b)}
+.gombok{display:flex;flex-wrap:wrap;gap:14px}.nyito small{display:block;margin-top:22px;color:var(--halvany);font-size:15px}
+/* video */
+.vid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
+.vid video{width:100%;aspect-ratio:9/16;background:#000;border:1px solid var(--arany)}
+ol{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:26px}ol li{padding-left:22px;border-left:2px solid var(--arany)}
+li p,.ket p,dd{color:var(--halvany)}ol p{margin-top:4px}
+/* kepes savok */
+.kep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kep>img{width:100%;height:100%;min-height:380px;max-height:640px;object-fit:cover}
+.kep>div{padding:clamp(40px,6vw,92px) max(5vw,18px);align-self:center}.kep p{margin-top:18px;font-size:18px}
+.este{background:#1a2036}.este p{color:#c3cbe0}.ho{background:var(--ho);color:var(--tinta)}.ho p{color:#3c4660}
+/* beallitasok */
+.all{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,6vw,80px);align-items:center}
+.ket{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;margin-top:40px}.ket h3{color:var(--arany)}.ket p{margin-top:6px;font-size:16px}
+/* szerverek */
+.szerv{background:var(--panel);border-block:1px solid var(--vonal)}.szerv .be{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.szerv b{display:block;font:600 clamp(26px,3vw,36px)/1.15 var(--cim)}.szerv p{color:var(--halvany);margin-top:8px}
+/* kerdesek */
+.gy{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px)}
+details{border-bottom:1px solid var(--vonal)}summary{cursor:pointer;padding:18px 0;font:600 20px/1.3 var(--cim)}summary::marker{color:var(--arany)}details p{padding:0 0 22px;color:#c3ccdd}
+/* kapcsolat */
+.kap{position:relative;text-align:center;background:linear-gradient(#0a0e19d0,#0a0e19e8),url(kovek.jpg) center 62%/cover}
+.kap p{margin:16px auto 0;color:#d5dcea}.kap .dc{font:600 clamp(44px,8vw,84px)/1.1 var(--cim);color:var(--arany);margin:26px 0;user-select:all}
+footer{padding:30px max(5vw,18px);border-top:1px solid var(--vonal);color:var(--halvany);font-size:15px}footer p{max-width:85ch}
+@media(max-width:860px){nav{display:none}
+.nyito>img{width:100%;height:56%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
+.nyito .be{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0;padding:44px 0 36px}.nyito .prog{justify-self:center;width:min(84%,340px)}
+.vid,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.vid video{max-width:340px;margin:0 auto}.vid{gap:20px}.vid>div{display:contents}.vid h2{order:-2}.vid>div>p{order:-1;margin:0!important}.vid ol{order:1;margin-top:16px}
+.kep>img{min-height:0;height:auto;max-height:none;aspect-ratio:1.25}.este>div{order:-1}.all img{max-width:320px;margin:0 auto}}
+@media(max-width:520px){.ket{grid-template-columns:minmax(0,1fr)}.gombok .gomb{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.nyito small{color:var(--feher)}}
+</style>
+</head>
+<body>
+<header><div class="be"><a class="nev" href="#top">AuthBot</a>
+<nav aria-label="Oldal"><a href="#mukodes">Működés</a><a href="#beallitasok">Beállítások</a><a href="#kerdesek">Kérdések</a></nav>
+<a class="gomb kicsi" href="#kapcsolat">Próbakulcs</a></div></header>
+
+<main id="top">
+<section class="nyito"><img src="kovek.jpg" alt="Kék Sárkány Tojások a játékban, zöld keretben azok, amelyeket a bot megtalált">
+<div class="be"><div><h1>Órákig kövezel? Hagyd a botra.</h1>
+<p>Az AuthBot egy PixelBot Metin2-höz. Megkeresi a köveket a képernyőn, rájuk kattint, és számolja, mennyit ütöttél le.</p>
+<div class="gombok"><a class="gomb fo" href="#kapcsolat">Próbakulcsot kérek</a><a class="gomb" href="#mukodes">Megnézem működés közben</a></div>
+<small>VENOR2 és Mt2Classic, Windowsra</small></div>
+<img class="prog" src="program1.png" width="490" height="590" alt="Az AuthBot főablaka: állapot, leütött metinek, metin / óra, futási idő és az Indítás gomb"></div></section>
+
+<section class="sav" id="mukodes"><div class="be vid">
+<video controls playsinline muted preload="none" poster="poszter.jpg" width="720" height="1280"><source src="video.mp4" type="video/mp4">A böngésződ nem tudja lejátszani a videót.</video>
+<div><h2>Így dolgozik élőben</h2><p style="margin-top:16px;color:var(--halvany)">A videóban valódi játékfelvételek vannak, négyszeres sebességgel. A karaktert kitakartuk.</p>
+<ol><li><h3>Kijelölöd a játékablakot</h3><p>Megnyomod az Ablakválasztás gombot, és belekattintasz a játékba.</p></li>
+<li><h3>Megadod, mely köveket keresse</h3><p>Lehet minden kő, vagy csak azok, amelyeknek beírod a nevét. Egyet előre is vehetsz, például a Jeges ajándékot.</p></li>
+<li><h3>Megnyomod a Home gombot</h3><p>A bot a karakteredhez legközelebbi kővel kezd, és ugyanezzel a gombbal bármikor leállítod.</p></li></ol></div>
+</div></section>
+
+<section class="kep este"><div><h2>Este is megtalálja a köveket</h2>
+<p>A kövek feliratát olvassa a képernyőről, ezért sötétben is működik. Kattintás előtt friss képen újra ellenőrzi a célpontot, és kihagyja, ha szörny vagy másik játékos áll előtte.</p></div>
+<img src="este.jpg" loading="lazy" alt="Éjszakai játékkép: a megtalált köveket zöld keret jelöli"></section>
+<section class="kep ho"><img src="karacsony.jpg" loading="lazy" alt="Karácsonyi metinek a havas pályán az Mt2Classic szerveren">
+<div><h2>Az eseményköveket is ismeri</h2><p>A karácsonyi metineket ugyanúgy kezeli, mint a többit: beírod a nevüket, és keresi őket. A kép az Mt2Classicon készült.</p></div></section>
+
+<section class="sav" id="beallitasok"><div class="be all"><div><h2>Amit te állíthatsz be</h2>
+<div class="ket">
+<div><h3>Csak biztos kövekre</h3><p>Csak akkor kattint, ha egyértelműen látja a kő feliratát.</p></div>
+<div><h3>Több kő egymás után</h3><p>Előre kijelöl néhány követ, így a karakter nem áll le két kő között.</p></div>
+<div><h3>Kő tiltása</h3><p>Megadod, hány másodpercig ne kattintson újra ugyanarra a kőre.</p></div>
+<div><h3>Útvonal</h3><p>Felveszed egyszer, merre járj, a bot pedig körbejárja, és a megállóknál kövezik.</p></div>
+<div><h3>Számláló</h3><p>Mutatja a leütött metineket, a metin / óra értéket és a futási időt.</p></div>
+<div><h3>Indítógomb</h3><p>A Home helyett választhatsz másik billentyűt vagy oldalsó egérgombot.</p></div>
+</div></div>
+<img src="program2.png" width="490" height="590" loading="lazy" alt="Az AuthBot Célpont lapja a kattintási módokkal és a keresett kövekkel"></div></section>
+
+<section class="sav szerv" aria-label="Szerverek"><div class="be">
+<div><b>VENOR2</b><p>Támogatott, a programban választható.</p></div>
+<div><b>Mt2Classic</b><p>Támogatott, a programban választható.</p></div>
+<div><b>Más szerver?</b><p>Kérésre elkészíthető. Írd meg Discordon, hol játszol.</p></div></div></section>
+
+<section class="sav" id="kerdesek"><div class="be gy"><h2>Gyakori kérdések</h2><div>
+<details open><summary>Mi az a PixelBot?</summary><p>Olyan program, amely a képernyő képét nézi, ahogy te is. Az AuthBot nem olvassa és nem írja a játék memóriáját, és a játék fájljaihoz sem nyúl.</p></details>
+<details><summary>Kitilthatnak miatta?</summary><p>Igen, ez előfordulhat. A botolás a legtöbb szerveren tilos, és nincs olyan bot, amelyik garantáltan biztonságos. Saját felelősségre használd.</p></details>
+<details><summary>Használhatom közben a gépet?</summary><p>Csak korlátozottan. Alapbeállításban a bot akkor kattint, ha a játék van elöl, és ilyenkor az egeret is ő mozgatja.</p></details>
+<details><summary>Mi történik, ha captcha jön?</summary><p>A bot leáll, és kiírja, hogy captchát lát. Kitöltöd a játékban, majd újraindítod.</p></details>
+<details><summary>Hogyan kapok kulcsot?</summary><p>Írj Discordon. A program az első indításkor kiír egy gépazonosítót, ezt küldd el, és ehhez a géphez kapsz kulcsot.</p></details>
+<details><summary>Kapok frissítéseket?</summary><p>Igen. A program magától jelzi az új verziót, és egy gombbal frissíthető. Ha valami nem működik, Discordon segítek.</p></details>
+</div></div></section>
+
+<section class="sav kap" id="kapcsolat"><h2>Próbakulcsért írj Discordon</h2><p>Keress rá erre a névre, és írd meg, melyik szerveren játszol.</p>
+<div class="dc" id="dc">authorless</div><button class="gomb fo" id="masol" type="button">Név másolása</button><p id="uzenet" role="status" style="min-height:1.6em"></p></section>
+</main>
+
+<footer><div class="be"><p>A botolás a legtöbb szerveren tilos, saját felelősségre használd. Az AuthBot független program, nem áll kapcsolatban a Metin2 kiadójával, sem a VENOR2 vagy az Mt2Classic üzemeltetőivel.</p></div></footer>
+<script>{
+const u=document.getElementById('uzenet'),d=document.getElementById('dc');
+document.getElementById('masol').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('authorless');u.textContent='Kimásolva. Illeszd be a Discord keresőjébe.'}
+  catch{getSelection().selectAllChildren(d);u.textContent='Kijelöltem a nevet, másold ki innen.'}
+});
+}</script>
+</body>
+</html>
