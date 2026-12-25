@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--ej);color:var(--feher);font:17px/1.6 var(--sz);overflow-x:clip}
 h1,h2,h3{font-family:var(--cim);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px;line-height:1.25}
-p{margin:0;max-width:62ch}img,video{display:block;max-width:100%;height:auto}a{color:inherit}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}a{color:inherit}
 :focus-visible{outline:3px solid var(--zold);outline-offset:3px}
 .sav{padding:clamp(56px,8vw,112px) max(5vw,18px)}.be{max-width:1180px;margin:0 auto}
 header{position:sticky;top:0;z-index:5;background:var(--ej);border-bottom:1px solid var(--vonal)}
@@ -36,9 +36,12 @@ nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--halvany);line-h
 .nyito .prog{justify-self:end;width:min(100%,440px);filter:drop-shadow(0 22px 28px #000b)}
 .gombok{display:flex;flex-wrap:wrap;gap:14px}.nyito small{display:block;margin-top:22px;color:var(--halvany);font-size:15px}
 /* video */
-.vid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
-.vid video{width:100%;aspect-ratio:9/16;background:#000;border:1px solid var(--arany)}
-ol{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:26px}ol li{padding-left:22px;border-left:2px solid var(--arany)}
+.al{margin-top:16px;color:var(--halvany)}
+.yt{position:relative;aspect-ratio:16/9;margin-top:36px;background:#000;border:1px solid var(--arany)}.yt iframe,.yt img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt a{position:absolute;inset:0;display:grid;place-items:center}.yt span{position:relative;width:104px;height:74px;background:linear-gradient(#2f9c50,#1c6a35);border:2px solid var(--arany);box-shadow:0 8px 26px #000a}
+.yt span::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border:solid #0000;border-width:17px 0 17px 28px;border-left-color:#fff}.yt a:hover span{background:linear-gradient(#37b05c,#227a3e)}
+.yl{margin-top:8px;font-size:16px}.yl a{display:inline-block;padding:8px 0;color:var(--arany)}
+ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}ol li{padding-left:22px;border-left:2px solid var(--arany)}
 li p,.ket p,dd{color:var(--halvany)}ol p{margin-top:4px}
 /* kepes savok */
 .kep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kep>img{width:100%;height:100%;min-height:380px;max-height:640px;object-fit:cover}
@@ -60,7 +63,7 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--vonal);color:var(--
 @media(max-width:860px){nav{display:none}
 .nyito>img{width:100%;height:56%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
 .nyito .be{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0;padding:44px 0 36px}.nyito .prog{justify-self:center;width:min(84%,340px)}
-.vid,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.vid video{max-width:340px;margin:0 auto}.vid{gap:20px}.vid>div{display:contents}.vid h2{order:-2}.vid>div>p{order:-1;margin:0!important}.vid ol{order:1;margin-top:16px}
+ol,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.yt span{width:80px;height:58px}
 .kep>img{min-height:0;height:auto;max-height:none;aspect-ratio:1.25}.este>div{order:-1}.all img{max-width:320px;margin:0 auto}}
 @media(max-width:520px){.ket{grid-template-columns:minmax(0,1fr)}.gombok .gomb{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -80,12 +83,13 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--vonal);color:var(--
 <small>VENOR2 és Mt2Classic, Windowsra</small></div>
 <img class="prog" src="program1.png" width="490" height="590" alt="Az AuthBot főablaka: állapot, leütött metinek, metin / óra, futási idő és az Indítás gomb"></div></section>
 
-<section class="sav" id="mukodes"><div class="be vid">
-<video controls playsinline muted preload="none" poster="poszter.jpg" width="720" height="1280"><source src="video.mp4" type="video/mp4">A böngésződ nem tudja lejátszani a videót.</video>
-<div><h2>Így dolgozik élőben</h2><p style="margin-top:16px;color:var(--halvany)">A videóban valódi játékfelvételek vannak, négyszeres sebességgel. A karaktert kitakartuk.</p>
+<section class="sav" id="mukodes"><div class="be vid"><h2>Így dolgozik élőben</h2>
+<p class="al">A videóban valódi játékfelvételek vannak, négyszeres sebességgel. A karaktert kitakartuk.</p>
+<div class="yt" id="yt"><a href="https://www.youtube.com/watch?v=dYNDp-XFLtQ" target="_blank" rel="noopener" aria-label="Videó lejátszása: AuthBot működés közben"><img src="indexkep.jpg" width="1280" height="720" alt=""><span aria-hidden="true"></span></a></div>
+<p class="yl"><a href="https://www.youtube.com/watch?v=dYNDp-XFLtQ" target="_blank" rel="noopener">Megnyitás a YouTube-on</a></p>
 <ol><li><h3>Kijelölöd a játékablakot</h3><p>Megnyomod az Ablakválasztás gombot, és belekattintasz a játékba.</p></li>
 <li><h3>Megadod, mely köveket keresse</h3><p>Lehet minden kő, vagy csak azok, amelyeknek beírod a nevét. Egyet előre is vehetsz, például a Jeges ajándékot.</p></li>
-<li><h3>Megnyomod a Home gombot</h3><p>A bot a karakteredhez legközelebbi kővel kezd, és ugyanezzel a gombbal bármikor leállítod.</p></li></ol></div>
+<li><h3>Megnyomod a Home gombot</h3><p>A bot a karakteredhez legközelebbi kővel kezd, és ugyanezzel a gombbal bármikor leállítod.</p></li></ol>
 </div></section>
 
 <section class="kep este"><div><h2>Este is megtalálja a köveket</h2>
@@ -129,6 +133,14 @@ const u=document.getElementById('uzenet'),d=document.getElementById('dc');
 document.getElementById('masol').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('authorless');u.textContent='Kimásolva. Illeszd be a Discord keresőjébe.'}
   catch{getSelection().selectAllChildren(d);u.textContent='Kijelöltem a nevet, másold ki innen.'}
+});
+// a YouTube csak kattintas utan toltodik be
+document.querySelector('#yt a').addEventListener('click',e=>{
+  if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/dYNDp-XFLtQ?autoplay=1&rel=0&hl=hu';f.title='AuthBot működés közben';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  document.getElementById('yt').replaceChildren(f);f.focus();
 });
 }</script>
 </body>
