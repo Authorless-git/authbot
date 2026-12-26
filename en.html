@@ -54,8 +54,14 @@ li p,.ket p,dd{color:var(--halvany)}ol p{margin-top:4px}
 .all{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,6vw,80px);align-items:center}
 .ket{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;margin-top:40px}.ket h3{color:var(--arany)}.ket p{margin-top:6px;font-size:16px}
 /* szerverek */
-.szerv{background:var(--panel);border-block:1px solid var(--vonal)}.szerv .be{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.szerv b{display:block;font:600 clamp(26px,3vw,36px)/1.15 var(--cim)}.szerv p{color:var(--halvany);margin-top:8px}
+.szerv{background:var(--panel);border-block:1px solid var(--vonal)}.lista,.sor ul{list-style:none;margin:0;padding:0}.lista{display:grid;gap:14px;margin-top:36px}
+.sor{--allapot:var(--zold);display:flex;align-items:center;gap:20px;padding:18px 24px 18px 20px;background:var(--ej);border:1px solid var(--vonal)}.jon{--allapot:var(--arany)}
+.jel{flex:none;width:60px;height:60px;display:grid;place-items:center;font:600 26px/1 var(--cim);color:var(--arany);background:var(--panel);border:1px solid var(--arany)}
+.ki{flex:1}.sor h3{font-size:25px;line-height:1.15}.sor p{color:var(--halvany);font-size:16px;line-height:1.45}.sor .st{color:var(--allapot);font-weight:600}.st::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--allapot)}
+.sor ul{flex:none;display:grid;grid-template-columns:repeat(4,116px);gap:10px}.sor ul li{display:grid;justify-items:center;align-content:center;min-height:70px;padding:8px 4px;font-size:14px;line-height:1.25;text-align:center;border:1px solid #2a3550;color:var(--halvany)}
+.sor i{font:600 20px/1.2 var(--sz)}.sor ul .van{color:var(--feher);background:#1c6a3540;border-color:#2f9c50}.van i{color:var(--zold)}.uj{border-style:dashed;background:none}
+.rejt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.magy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:34px 0 0}.magy dt{font:600 18px/1.3 var(--cim);color:var(--arany)}.magy dd{margin:4px 0 0;font-size:15px;line-height:1.5}
 /* kerdesek */
 .gy{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px)}
 details{border-bottom:1px solid var(--vonal)}summary{cursor:pointer;padding:18px 0;font:600 20px/1.3 var(--cim)}summary::marker{color:var(--arany)}details p{padding:0 0 22px;color:#c3ccdd}
@@ -66,17 +72,19 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--vonal);color:var(--
 @media(max-width:860px){nav{display:none}
 .nyito>img{width:100%;height:56%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
 .nyito .be{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0;padding:44px 0 36px}.nyito .prog{justify-self:center;width:min(84%,340px)}
-ol,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.yt span{width:80px;height:58px}
+ol,.kep,.all,.gy{grid-template-columns:minmax(0,1fr)}.yt span{width:80px;height:58px}
 .kep>img{min-height:0;height:auto;max-height:none;aspect-ratio:1.25}.este>div{order:-1}.all img{max-width:320px;margin:0 auto}}
 @media(max-width:520px){.ket{grid-template-columns:minmax(0,1fr)}.gombok .gomb{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:860px){.nyito small{color:var(--feher)}}
 @media(max-width:520px){header .be{gap:12px}.ny a{padding:0 10px}.kicsi{padding:6px 12px}}
+@media(max-width:1080px){.sor{flex-wrap:wrap}.ki{flex-basis:calc(100% - 80px)}.sor ul{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}.magy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sor{padding:16px;gap:14px}.jel{width:50px;height:50px;font-size:22px}.ki{flex-basis:calc(100% - 64px)}.sor ul{grid-template-columns:repeat(2,minmax(0,1fr))}.sor ul li{min-height:58px}.sor .gomb{width:100%}.magy{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="be"><a class="nev" href="#top">AuthBot</a>
-<nav aria-label="Page"><a href="#mukodes">How it works</a><a href="#beallitasok">Settings</a><a href="#kerdesek">FAQ</a></nav>
+<nav aria-label="Page"><a href="#mukodes">How it works</a><a href="#beallitasok">Settings</a><a href="#szerverek">Servers</a><a href="#kerdesek">FAQ</a></nav>
 <div class="ny" role="group" aria-label="Nyelv / Language"><a href="index.html" lang="hu" title="Magyar">HU</a><a href="en.html" lang="en" title="English" aria-current="true">EN</a></div>
 <a class="gomb kicsi" href="#kapcsolat">Trial key</a></div></header>
 
@@ -114,10 +122,18 @@ ol,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.yt span{width:8
 </div></div>
 <img src="program2_en.png" width="490" height="590" loading="lazy" alt="AuthBot target tab with the click modes and the stones to look for"></div></section>
 
-<section class="sav szerv" aria-label="Servers"><div class="be">
-<div><b>VENOR2</b><p>Supported. Select it in the program.</p></div>
-<div><b>Mt2Classic</b><p>Supported. Select it in the program.</p></div>
-<div><b>Another server?</b><p>Can be added on request. Tell me on Discord where you play.</p></div></div></section>
+<section class="sav szerv" id="szerverek"><div class="be"><h2>Server list</h2>
+<p class="al">You pick the server on the program's Settings tab.</p>
+<ul class="lista">
+<li class="sor aktiv"><span class="jel" aria-hidden="true">V2</span><div class="ki"><h3>VENOR2</h3><p class="st">Active</p><p>Metins and ice gifts, at night too.</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Farming<span class="rejt">: yes</span></li><li class="van"><i aria-hidden="true">✓</i>Stone choice<span class="rejt">: yes</span></li><li class="nincs"><i aria-hidden="true">–</i>Circle select<span class="rejt">: no</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport stop<span class="rejt">: yes</span></li></ul></li>
+<li class="sor aktiv"><span class="jel" aria-hidden="true">MC</span><div class="ki"><h3>Mt2Classic</h3><p class="st">Active</p><p>Christmas metins and crystals too, on snow maps.</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Farming<span class="rejt">: yes</span></li><li class="van"><i aria-hidden="true">✓</i>Stone choice<span class="rejt">: yes</span></li><li class="nincs"><i aria-hidden="true">–</i>Circle select<span class="rejt">: no</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport stop<span class="rejt">: yes</span></li></ul></li>
+<li class="sor jon"><span class="jel" aria-hidden="true">O2</span><div class="ki"><h3>Origins2</h3><p class="st">In the next version</p><p>Selects the whole circle with one click.</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Farming<span class="rejt">: yes</span></li><li class="nincs"><i aria-hidden="true">–</i>Stone choice<span class="rejt">: no</span></li><li class="van"><i aria-hidden="true">✓</i>Circle select<span class="rejt">: yes</span></li><li class="nincs"><i aria-hidden="true">–</i>Teleport stop<span class="rejt">: no</span></li></ul></li>
+<li class="sor uj"><span class="jel" aria-hidden="true">+</span><div class="ki"><h3>Another server?</h3><p>Can be added on request. Tell me on Discord where you play.</p></div><a class="gomb kicsi" href="#kapcsolat">Request a server</a></li>
+</ul>
+<dl class="magy"><div><dt>Farming</dt><dd>Finds the stones, clicks them and counts them.</dd></div>
+<div><dt>Stone choice</dt><dd>Enter which stones to look for and which one gets priority.</dd></div>
+<div><dt>Circle select</dt><dd>Shift + right click selects the stones in the circle at once. The server itself has to support this.</dd></div>
+<div><dt>Teleport stop</dt><dd>If your character teleports, the bot stops by itself.</dd></div></dl></div></section>
 
 <section class="sav" id="kerdesek"><div class="be gy"><h2>Frequently asked questions</h2><div>
 <details open><summary>What is a pixel bot?</summary><p>A program that looks at the picture on the screen, just as you do. AuthBot doesn't read or write the game's memory, and it doesn't touch the game's files.</p></details>
@@ -133,7 +149,7 @@ ol,.kep,.all,.gy,.szerv .be{grid-template-columns:minmax(0,1fr)}.yt span{width:8
 <div class="dc" id="dc">authorless</div><button class="gomb fo" id="masol" type="button">Copy name</button><p id="uzenet" role="status" style="min-height:1.6em"></p></section>
 </main>
 
-<footer><div class="be"><p>Most servers forbid botting. Use it at your own risk. AuthBot is an independent program and is not affiliated with the publisher of Metin2 or the operators of VENOR2 or Mt2Classic.</p></div></footer>
+<footer><div class="be"><p>Most servers forbid botting. Use it at your own risk. AuthBot is an independent program and is not affiliated with the publisher of Metin2 or the operators of VENOR2, Mt2Classic or Origins2.</p></div></footer>
 <script>{
 const u=document.getElementById('uzenet'),d=document.getElementById('dc');
 document.getElementById('masol').addEventListener('click',async()=>{
