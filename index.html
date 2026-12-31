@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AuthBot – Metin2 PixelBot</title>
-<meta name="description" content="Az AuthBot egy PixelBot Metin2-höz: a képernyőn megkeresi a metinköveket, rájuk kattint, és számolja, mennyit ütöttél le. VENOR2, Mt2Classic, Origins2, Lirin és NextWorld2.">
+<meta name="description" content="Az AuthBot egy PixelBot Metin2-höz: a képernyőn megkeresi a metinköveket, rájuk kattint, és számolja, mennyit ütöttél le. VENOR2, Mt2Classic, Origins2, Lirin, NextWorld2 és Azyrah2.">
 <meta property="og:title" content="AuthBot – Metin2 PixelBot">
-<meta property="og:description" content="Megkeresi a köveket, rájuk kattint, és számolja őket. VENOR2, Mt2Classic, Origins2, Lirin és NextWorld2.">
+<meta property="og:description" content="Megkeresi a köveket, rájuk kattint, és számolja őket. VENOR2, Mt2Classic, Origins2, Lirin, NextWorld2 és Azyrah2.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0e19">
 <link rel="alternate" hreflang="hu" href="https://authorless-git.github.io/authbot/">
@@ -52,7 +52,7 @@ li p,.ket p,dd{color:var(--halvany)}ol p{margin-top:4px}
 /* szerverek */
 .szerv{background:var(--panel);border-block:1px solid var(--vonal)}.lista,.sor ul{list-style:none;margin:0;padding:0}.lista{display:grid;gap:14px;margin-top:36px}
 .sor{--allapot:var(--zold);display:flex;align-items:center;gap:20px;padding:18px 24px 18px 20px;background:var(--ej);border:1px solid var(--vonal)}.jon{--allapot:var(--arany)}
-.jel{flex:none;width:60px;height:60px;display:grid;place-items:center;font:600 26px/1 var(--cim);color:var(--arany);background:var(--panel);border:1px solid var(--arany)}
+.jel{flex:none;width:60px;height:60px;display:grid;place-items:center;font:600 26px/1 var(--cim);color:var(--arany);background:var(--panel);border:1px solid var(--arany)}.jel img{width:100%;height:100%;padding:4px;object-fit:contain}
 .ki{flex:1}.sor h3{font-size:25px;line-height:1.15}.sor p{color:var(--halvany);font-size:16px;line-height:1.45}.sor .st{color:var(--allapot);font-weight:600}.st::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--allapot)}
 .sor ul{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:108px;gap:8px}.sor ul li{display:grid;justify-items:center;align-content:center;min-height:70px;padding:8px 4px;font-size:14px;line-height:1.25;text-align:center;border:1px solid #2a3550;color:var(--halvany)}
 .sor i{font:600 20px/1.2 var(--sz)}.sor ul .van{color:var(--feher);background:#1c6a3540;border-color:#2f9c50}.van i{color:var(--zold)}.uj{border-style:dashed;background:none}
@@ -89,7 +89,7 @@ ol,.kep,.all,.gy{grid-template-columns:minmax(0,1fr)}
 <div class="be"><div><h1>Órákig kövezel? Hagyd a botra.</h1>
 <p>Az AuthBot egy PixelBot Metin2-höz. Megkeresi a köveket a képernyőn, rájuk kattint, és számolja, mennyit ütöttél le.</p>
 <div class="gombok"><a class="gomb fo" href="#kapcsolat">Próbakulcsot kérek</a><a class="gomb" href="#mukodes">Így működik</a></div>
-<small>VENOR2, Mt2Classic, Origins2, Lirin és NextWorld2, Windowsra</small></div>
+<small>VENOR2, Mt2Classic, Origins2, Lirin, NextWorld2 és Azyrah2, Windowsra</small></div>
 <img class="prog" src="program1.png" width="490" height="590" alt="Az AuthBot főablaka: állapot, leütött metinek, metin / óra, futási idő és az Indítás gomb"></div></section>
 
 <section class="sav" id="mukodes"><div class="be vid"><h2>Így használod</h2>
@@ -118,12 +118,13 @@ ol,.kep,.all,.gy{grid-template-columns:minmax(0,1fr)}
 <section class="sav szerv" id="szerverek"><div class="be"><h2>Szerverlista</h2>
 <p class="al">A szervert a program Beállítások lapján választod ki.</p>
 <ul class="lista">
-<li class="sor aktiv"><span class="jel" aria-hidden="true">V2</span><div class="ki"><h3>VENOR2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
-<li class="sor aktiv"><span class="jel" aria-hidden="true">MC</span><div class="ki"><h3>Mt2Classic</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
-<li class="sor aktiv"><span class="jel" aria-hidden="true">O2</span><div class="ki"><h3>Origins2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Körkijelölés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
-<li class="sor aktiv"><span class="jel" aria-hidden="true">LI</span><div class="ki"><h3>Lirin</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
-<li class="sor aktiv"><span class="jel" aria-hidden="true">NW</span><div class="ki"><h3>NextWorld2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
-<li class="sor jon"><span class="jel" aria-hidden="true">VZ</span><div class="ki"><h3>Verzum</h3><p class="st">Még nem elérhető</p></div><ul><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_venor2.webp" width="60" height="60" alt=""></span><div class="ki"><h3>VENOR2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_mt2classic.webp" width="60" height="60" alt=""></span><div class="ki"><h3>Mt2Classic</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_origins2.webp" width="60" height="60" alt=""></span><div class="ki"><h3>Origins2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Körkijelölés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_lirin.webp" width="60" height="60" alt=""></span><div class="ki"><h3>Lirin</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_nextworld2.webp" width="60" height="60" alt=""></span><div class="ki"><h3>NextWorld2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor aktiv"><span class="jel"><img src="logo_azyrah2.webp" width="60" height="60" alt=""></span><div class="ki"><h3>Azyrah2</h3><p class="st">Aktív</p></div><ul><li class="van"><i aria-hidden="true">✓</i>Kövezés<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Kőválasztás<span class="rejt">: van</span></li><li class="van"><i aria-hidden="true">✓</i>Teleport-leállás<span class="rejt">: van</span></li><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
+<li class="sor jon"><span class="jel"><img src="logo_verzum.webp" width="60" height="60" alt=""></span><div class="ki"><h3>Verzum</h3><p class="st">Még nem elérhető</p></div><ul><li class="nincs"><i aria-hidden="true">–</i>Captcha<span class="rejt">: nincs</span></li></ul></li>
 <li class="sor uj"><span class="jel" aria-hidden="true">+</span><div class="ki"><h3>Más szerver?</h3><p>Kérésre elkészíthető. Írd meg Discordon, hol játszol.</p></div><a class="gomb kicsi" href="#kapcsolat">Szervert kérek</a></li>
 </ul>
 <dl class="magy"><div><dt>Kövezés</dt><dd>Megkeresi a köveket, rájuk kattint, és számolja őket.</dd></div>
@@ -146,7 +147,7 @@ ol,.kep,.all,.gy{grid-template-columns:minmax(0,1fr)}
 <div class="dc" id="dc">authorless</div><button class="gomb fo" id="masol" type="button">Név másolása</button><p id="uzenet" role="status" style="min-height:1.6em"></p></section>
 </main>
 
-<footer><div class="be"><p>A botolás a legtöbb szerveren tilos, saját felelősségre használd. Az AuthBot független program, nem áll kapcsolatban a Metin2 kiadójával, sem a VENOR2, az Mt2Classic, az Origins2, a Lirin, a NextWorld2 vagy a Verzum üzemeltetőivel.</p></div></footer>
+<footer><div class="be"><p>A botolás a legtöbb szerveren tilos, saját felelősségre használd. Az AuthBot független program, nem áll kapcsolatban a Metin2 kiadójával, sem a VENOR2, az Mt2Classic, az Origins2, a Lirin, a NextWorld2, az Azyrah2 vagy a Verzum üzemeltetőivel.</p></div></footer>
 <script>{
 const u=document.getElementById('uzenet'),d=document.getElementById('dc');
 document.getElementById('masol').addEventListener('click',async()=>{
